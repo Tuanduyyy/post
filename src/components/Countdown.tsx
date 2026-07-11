@@ -9,7 +9,7 @@ interface TimeLeft {
 }
 
 export default function Countdown() {
-  const targetDate = new Date("2026-07-19T08:00:00").getTime();
+  const targetDate = new Date(2026, 6, 21, 11, 0, 0).getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [isExpired, setIsExpired] = useState(false);
 
@@ -43,10 +43,10 @@ export default function Countdown() {
   };
 
   const countItems = [
-    { label: "Days", value: timeLeft.days },
-    { label: "Hours", value: timeLeft.hours },
-    { label: "Mins", value: timeLeft.minutes },
-    { label: "Secs", value: timeLeft.seconds },
+    { label: "Ngày", value: timeLeft.days },
+    { label: "Giờ", value: timeLeft.hours },
+    { label: "Phút", value: timeLeft.minutes },
+    { label: "Giây", value: timeLeft.seconds },
   ];
 
   return (
@@ -56,12 +56,12 @@ export default function Countdown() {
         <div className="absolute inset-0 gold-grid opacity-10 pointer-events-none" />
 
         <h4 className="font-serif text-xs font-semibold tracking-[0.25em] text-gold-600 uppercase mb-4">
-          Countdown to Ceremony
+          Thời Gian Đếm Ngược
         </h4>
 
         {isExpired ? (
           <p className="font-serif text-lg text-gold-500 italic py-2">
-            The celebration has commenced!
+            Buổi lễ tốt nghiệp đã bắt đầu!
           </p>
         ) : (
           <div className="flex justify-center items-center gap-2 sm:gap-4 select-none">

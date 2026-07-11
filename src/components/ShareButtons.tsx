@@ -16,8 +16,8 @@ export default function ShareButtons() {
   const handleShare = async () => {
     audio.playClick();
     const shareData = {
-      title: "Lan Nhi's Graduation Ceremony",
-      text: "You are warmly invited to celebrate Lan Nhi's unforgettable graduation ceremony milestone on July 19, 2026.",
+      title: "Lễ Tốt Nghiệp Nguyễn Thị Lan Nhi",
+      text: "Trân trọng kính mời bạn đến tham dự lễ tốt nghiệp của Nguyễn Thị Lan Nhi vào ngày 21/07/2026.",
       url: getShareUrl(),
     };
 
@@ -51,7 +51,7 @@ export default function ShareButtons() {
     setShowQr(!showQr);
   };
 
-  // Draw a stunning high-end custom gold vector QR Code on the canvas
+  // Draw a stunning high-end custom blue/navy vector QR Code on the canvas
   useEffect(() => {
     if (!showQr || !qrCanvasRef.current) return;
     const canvas = qrCanvasRef.current;
@@ -63,21 +63,21 @@ export default function ShareButtons() {
     canvas.height = size;
 
     // Background
-    ctx.fillStyle = "#FFFDF8";
+    ctx.fillStyle = "#F4F9FF";
     ctx.fillRect(0, 0, size, size);
 
-    // Create luxury gold gradient
+    // Create luxury blue gradient
     const grad = ctx.createLinearGradient(0, 0, size, size);
-    grad.addColorStop(0, "#AA7C11");
-    grad.addColorStop(0.5, "#E6C88A");
-    grad.addColorStop(1, "#D4AF37");
+    grad.addColorStop(0, "#1E40AF");
+    grad.addColorStop(0.5, "#3B82F6");
+    grad.addColorStop(1, "#1D4ED8");
     ctx.fillStyle = grad;
 
     // Draw stylized QR borders / nested finder patterns
     const drawFinderPattern = (cx: number, cy: number) => {
       // Outer border
       ctx.fillRect(cx, cy, 32, 32);
-      ctx.fillStyle = "#FFFDF8";
+      ctx.fillStyle = "#F4F9FF";
       ctx.fillRect(cx + 4, cy + 4, 24, 24);
       ctx.fillStyle = grad;
       ctx.fillRect(cx + 8, cy + 8, 16, 16);
@@ -88,7 +88,7 @@ export default function ShareButtons() {
     drawFinderPattern(136, 12); // Top-right
     drawFinderPattern(12, 136); // Bottom-left
 
-    // Draw randomized gold matrix bits mimicking a real QR
+    // Draw randomized blue matrix bits mimicking a real QR
     const matrixSize = 25;
     const cellSize = (size - 24) / matrixSize; // ~6px cells
     
@@ -123,7 +123,7 @@ export default function ShareButtons() {
 
     // Draw beautiful center crest monogram
     const center = size / 2;
-    ctx.fillStyle = "#FFFDF8";
+    ctx.fillStyle = "#F4F9FF";
     ctx.beginPath();
     ctx.arc(center, center, 16, 0, Math.PI * 2);
     ctx.fill();
@@ -134,7 +134,7 @@ export default function ShareButtons() {
     ctx.arc(center, center, 14, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.fillStyle = "#1C2D42";
+    ctx.fillStyle = "#1E40AF";
     ctx.font = "bold 9px serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -153,7 +153,7 @@ export default function ShareButtons() {
           whileTap={{ scale: 0.96 }}
           className="px-5 py-2.5 rounded-full text-xs font-sans tracking-widest uppercase border border-gold-500/30 bg-neutral-900/5 hover:bg-gold-500 hover:text-neutral-950 font-semibold transition-all duration-300 cursor-pointer flex items-center shadow-md dark:text-gold-500"
         >
-          <Share2 className="w-3.5 h-3.5 mr-2" /> Share Event
+          <Share2 className="w-3.5 h-3.5 mr-2" /> Chia Sẻ
         </motion.button>
 
         {/* Copy Link Button */}
@@ -166,11 +166,11 @@ export default function ShareButtons() {
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 mr-2 text-emerald-500" /> Copied!
+              <Check className="w-3.5 h-3.5 mr-2 text-emerald-500" /> Đã Sao Chép!
             </>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5 mr-2" /> Copy Link
+              <Copy className="w-3.5 h-3.5 mr-2" /> Sao Chép Link
             </>
           )}
         </motion.button>
@@ -183,7 +183,7 @@ export default function ShareButtons() {
           whileTap={{ scale: 0.96 }}
           className="px-5 py-2.5 rounded-full text-xs font-sans tracking-widest uppercase border border-gold-500/30 bg-neutral-900/5 hover:bg-gold-500 hover:text-neutral-950 font-semibold transition-all duration-300 cursor-pointer flex items-center shadow-md dark:text-gold-500"
         >
-          <QrCode className="w-3.5 h-3.5 mr-2" /> QR Code
+          <QrCode className="w-3.5 h-3.5 mr-2" /> Mã QR
         </motion.button>
       </div>
 
@@ -200,7 +200,7 @@ export default function ShareButtons() {
             <div className="glass-card p-4 rounded-xl border border-gold-500/20 text-center shadow-lg relative flex flex-col items-center">
               <canvas ref={qrCanvasRef} className="rounded-md shadow-md border border-gold-500/10 mb-2" />
               <p className="font-serif text-[10px] text-slate-500 italic">
-                Scan with smartphone to share invitation
+                Quét mã bằng điện thoại để chia sẻ thư mời
               </p>
             </div>
           </motion.div>

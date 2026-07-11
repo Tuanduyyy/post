@@ -9,18 +9,18 @@ interface CinematicLoaderProps {
 
 export default function CinematicLoader({ onComplete }: CinematicLoaderProps) {
   const [progress, setProgress] = useState(0);
-  const [loadingText, setLoadingText] = useState("Preparing Your Invitation");
+  const [loadingText, setLoadingText] = useState("Đang Chuẩn Bị Thư Mời...");
   const [isDone, setIsDone] = useState(false);
   const [isEntering, setIsEntering] = useState(false);
 
   // Cycle elegant loading subtitles
   useEffect(() => {
     const textIntervals = [
-      { prg: 25, txt: "Polishing Golden Filigrees" },
-      { prg: 50, txt: "Weaving Blue Silk Ribbons" },
-      { prg: 75, txt: "Tuning Emotional Piano Scales" },
-      { prg: 92, txt: "Securing Royal Wax Seal" },
-      { prg: 100, txt: "Your Invitation is Ready" },
+      { prg: 25, txt: "Đang điêu khắc hoa văn xanh pastel..." },
+      { prg: 50, txt: "Đang dệt ruy băng lụa mềm..." },
+      { prg: 75, txt: "Đang hòa âm bản nhạc tốt nghiệp..." },
+      { prg: 92, txt: "Đang niêm phong dấu sáp trang trọng..." },
+      { prg: 100, txt: "Thư mời của bạn đã sẵn sàng" },
     ];
 
     const interval = setInterval(() => {
@@ -112,120 +112,136 @@ export default function CinematicLoader({ onComplete }: CinematicLoaderProps) {
         <div className="absolute inset-8 border border-gold-500/10 pointer-events-none rounded-lg" />
         <div className="absolute inset-10 border border-gold-500/5 pointer-events-none rounded-lg" />
 
-        <div className="relative flex flex-col items-center max-w-sm px-6 text-center z-10">
-          {/* Top Logo Icon */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.5 }}
-            className="mb-8"
-          >
-            <div className="w-16 h-16 rounded-full border border-gold-500/30 flex items-center justify-center shadow-lg shadow-gold-500/5 relative bg-neutral-900">
-              <Sparkles className="w-6 h-6 text-gold-500 animate-pulse" />
-              <div className="absolute inset-0 rounded-full border border-gold-500/10 animate-ping" />
-            </div>
-          </motion.div>
-
-          {/* Loader circle & Percentage */}
-          <div className="relative w-36 h-36 flex items-center justify-center mb-8">
-            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-              {/* Background ring */}
-              <circle
-                cx="50"
-                cy="50"
-                r="40"
-                className="stroke-neutral-800 fill-none"
-                strokeWidth="1.5"
-              />
-              {/* Progress ring */}
-              <motion.circle
-                cx="50"
-                cy="50"
-                r="40"
-                className="stroke-gold-500 fill-none"
-                strokeWidth="1.5"
-                strokeDasharray="251.2"
-                strokeDashoffset={251.2 - (251.2 * progress) / 100}
-                style={{ strokeLinecap: "round" }}
-                transition={{ ease: "easeInOut" }}
-              />
-            </svg>
-            
-            <div className="absolute flex flex-col items-center">
-              <motion.span
-                className="text-3xl font-serif tracking-widest text-gold-500"
-                animate={{ scale: isDone ? [1, 1.05, 1] : 1 }}
-                transition={{ repeat: Infinity, duration: 2 }}
-              >
-                {progress}%
-              </motion.span>
-              <span className="text-[9px] font-sans tracking-widest uppercase text-neutral-500 mt-1">
-                unveiling
-              </span>
-            </div>
-          </div>
-
-          {/* Progress Descriptions */}
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={loadingText}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.4 }}
-              className="text-sm font-serif italic text-gold-100 tracking-wider h-6"
+        <AnimatePresence mode="wait">
+          {!isDone ? (
+            <motion.div
+              key="loader-progress"
+              initial={{ opacity: 1 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.6 }}
+              className="relative flex flex-col items-center max-w-sm px-6 text-center z-10"
             >
-              {loadingText}
-            </motion.p>
-          </AnimatePresence>
-
-          {/* Loading line bar */}
-          <div className="w-48 h-[1px] bg-neutral-800 rounded-full mt-4 overflow-hidden relative">
-            <div
-              className="h-full bg-linear-to-r from-gold-500 to-gold-600 transition-all duration-150"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-
-          {/* Subtitle brand */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.4 }}
-            transition={{ delay: 1, duration: 2 }}
-            className="mt-12 text-[10px] font-sans tracking-widest uppercase text-neutral-400"
-          >
-            LAN NHI’S ACADEMIC MILESTONE • 2026
-          </motion.div>
-
-          {/* ENTER Trigger */}
-          <AnimatePresence>
-            {isDone && (
+              {/* Top Logo Icon */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ type: "spring", stiffness: 120 }}
-                className="absolute inset-0 bg-neutral-950 flex flex-col items-center justify-center z-20 px-6"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.5 }}
+                className="mb-8"
               >
-                <h2 className="text-2xl font-serif text-gold-100 mb-2 tracking-wide">
-                  The Ceremony Awaits
-                </h2>
-                <p className="text-xs text-neutral-400 mb-6 max-w-xs">
-                  For the full experience, please enable your device audio.
-                </p>
-                <motion.button
-                  id="loader-enter-btn"
-                  onClick={handleEnter}
-                  onMouseEnter={handleHover}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-8 py-3.5 rounded-full border border-gold-500/40 bg-neutral-900 text-gold-500 font-serif text-sm tracking-widest uppercase cursor-pointer hover:bg-gold-500 hover:text-neutral-950 transition-all duration-300 shadow-lg shadow-gold-500/10 hover:shadow-gold-500/30"
-                >
-                  Enter Invitation
-                </motion.button>
+                <div className="w-16 h-16 rounded-full border border-gold-500/30 flex items-center justify-center shadow-lg shadow-gold-500/5 relative bg-neutral-900">
+                  <Sparkles className="w-6 h-6 text-gold-500 animate-pulse" />
+                  <div className="absolute inset-0 rounded-full border border-gold-500/10 animate-ping" />
+                </div>
               </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+
+              {/* Loader circle & Percentage */}
+              <div className="relative w-36 h-36 flex items-center justify-center mb-8">
+                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                  {/* Background ring */}
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="40"
+                    className="stroke-neutral-800 fill-none"
+                    strokeWidth="1.5"
+                  />
+                  {/* Progress ring */}
+                  <motion.circle
+                    cx="50"
+                    cy="50"
+                    r="40"
+                    className="stroke-gold-500 fill-none"
+                    strokeWidth="1.5"
+                    strokeDasharray="251.2"
+                    strokeDashoffset={251.2 - (251.2 * progress) / 100}
+                    style={{ strokeLinecap: "round" }}
+                    transition={{ ease: "easeInOut" }}
+                  />
+                </svg>
+                
+                <div className="absolute flex flex-col items-center">
+                  <motion.span
+                    className="text-3xl font-serif tracking-widest text-gold-500"
+                    animate={{ scale: isDone ? [1, 1.05, 1] : 1 }}
+                    transition={{ repeat: Infinity, duration: 2 }}
+                  >
+                    {progress}%
+                  </motion.span>
+                  <span className="text-[9px] font-sans tracking-widest uppercase text-neutral-500 mt-1">
+                    unveiling
+                  </span>
+                </div>
+              </div>
+
+              {/* Progress Descriptions */}
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={loadingText}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4 }}
+                  className="text-sm font-serif italic text-gold-100 tracking-wider h-6"
+                >
+                  {loadingText}
+                </motion.p>
+              </AnimatePresence>
+
+              {/* Loading line bar */}
+              <div className="w-48 h-[1px] bg-neutral-800 rounded-full mt-4 overflow-hidden relative">
+                <div
+                  className="h-full bg-linear-to-r from-gold-500 to-gold-600 transition-all duration-150"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+
+              {/* Subtitle brand */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.4 }}
+                transition={{ delay: 1, duration: 2 }}
+                className="mt-12 text-[10px] font-sans tracking-widest uppercase text-neutral-400"
+              >
+                LAN NHI • KỶ NIỆM TỐT NGHIỆP • 2026
+              </motion.div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="loader-enter"
+              initial={{ opacity: 0, y: 20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 100, damping: 20 }}
+              className="relative flex flex-col items-center max-w-sm px-6 text-center z-10"
+            >
+              <div className="w-16 h-16 rounded-full border border-gold-500/30 flex items-center justify-center shadow-lg shadow-gold-500/5 bg-neutral-900 mb-8">
+                <Sparkles className="w-6 h-6 text-gold-500 animate-pulse" />
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-serif text-gold-100 mb-3 tracking-wide">
+                Lễ Tốt Nghiệp Đang Chờ Đón
+              </h2>
+              <p className="text-xs text-neutral-400 mb-8 max-w-xs leading-relaxed">
+                Để có trải nghiệm trọn vẹn nhất với âm nhạc piano du dương, vui lòng bật âm lượng thiết bị của bạn.
+              </p>
+
+              <motion.button
+                id="loader-enter-btn"
+                onClick={handleEnter}
+                onMouseEnter={handleHover}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.98 }}
+                className="px-8 py-3.5 rounded-full border border-gold-500/40 bg-neutral-900 text-gold-500 font-serif text-sm tracking-widest uppercase cursor-pointer hover:bg-gold-500 hover:text-neutral-950 transition-all duration-300 shadow-lg shadow-gold-500/10 hover:shadow-gold-500/30 z-30"
+              >
+                Mở Thư Mời
+              </motion.button>
+
+              <div className="mt-12 text-[10px] font-sans tracking-widest uppercase text-neutral-500">
+                LAN NHI • KỶ NIỆM TỐT NGHIỆP • 2026
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Smooth White Bloom Flash Entrance Transition */}
         <AnimatePresence>

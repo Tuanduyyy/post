@@ -14,28 +14,28 @@ export default function WishWall() {
   const defaultWishes: Wish[] = [
     {
       id: "w1",
-      name: "Prof. Tran Minh",
+      name: "GS. Trần Minh",
       relation: "Mentor",
-      message: "Congratulations, Lan Nhi! Your dedication, curiosity, and research depth have been outstanding. Wishing you stellar success as you conquer your next chapter.",
-      date: "July 11, 2026",
+      message: "Chúc mừng Lan Nhi nhé! Sự cống hiến, ham học hỏi và tư duy nghiên cứu sâu sắc của em thật tuyệt vời. Chúc em gặt hái được nhiều thành công rực rỡ trên con đường sắp tới.",
+      date: "21 tháng 07, 2026",
       likes: 12,
       timestamp: Date.now() - 3600000 * 2,
     },
     {
       id: "w2",
-      name: "Your Beloved Family",
+      name: "Gia Đình Thân Yêu",
       relation: "Family",
-      message: "Our dearest Lan Nhi, we are immensely proud of you! Your graduation is a testament to your hard work. Always keep chasing your dreams with that gentle heart.",
-      date: "July 11, 2026",
+      message: "Lan Nhi yêu quý của cả nhà, mọi người vô cùng tự hào về con! Tấm bằng tốt nghiệp xuất sắc này là quả ngọt cho những nỗ lực không ngừng nghỉ. Hãy luôn tự tin vững bước theo đuổi ước mơ của mình nhé.",
+      date: "21 tháng 07, 2026",
       likes: 24,
       timestamp: Date.now() - 3600000 * 5,
     },
     {
       id: "w3",
-      name: "Minh Thu & Group",
+      name: "Minh Thư & Nhóm Bạn Thân",
       relation: "Classmate",
-      message: "We made it, Lan Nhi! Thanks for being the best team captain and an incredible study partner. Here's to more adventures post-graduation!",
-      date: "July 11, 2026",
+      message: "Chúng mình làm được rồi Lan Nhi ơi! Cảm ơn cậu vì đã luôn là một trưởng nhóm tuyệt vời và người bạn học đáng tin cậy nhất. Chúc tụng chặng hành trình rực rỡ phía trước nhé!",
+      date: "21 tháng 07, 2026",
       likes: 8,
       timestamp: Date.now() - 3600000 * 12,
     },
@@ -81,7 +81,7 @@ export default function WishWall() {
       name: name.trim(),
       relation,
       message: message.trim(),
-      date: new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+      date: new Date().toLocaleDateString("vi-VN", { day: "numeric", month: "numeric", year: "numeric" }),
       likes: 0,
       timestamp: Date.now(),
     };
@@ -114,6 +114,18 @@ export default function WishWall() {
     }, 2500);
   };
 
+  const getRelationLabel = (rel: string) => {
+    switch (rel) {
+      case "Mentor": return "Thầy Cô / HD";
+      case "Family": return "Gia Đình";
+      case "Classmate": return "Bạn Cùng Lớp";
+      case "Neighbor":
+      case "Friend":
+      default:
+        return "Bạn Thân";
+    }
+  };
+
   return (
     <div id="wishwall-container" className="w-full max-w-3xl mx-auto py-16 px-4">
       <div className="text-center mb-12">
@@ -121,10 +133,10 @@ export default function WishWall() {
           <MessageSquareHeart className="w-5 h-5 text-gold-600 animate-pulse" />
         </div>
         <h3 className="font-serif text-3xl text-slate-800 dark:text-gold-100 tracking-wide font-medium">
-          Digital Wish Wall & Guestbook
+          Lưu Bút & Lời Nguyện Ước
         </h3>
         <p className="font-serif text-xs italic text-slate-500 dark:text-gold-500/70 mt-2">
-          Leave your blessing words, congratulations, and sign our honorary digital guest book
+          Gửi gắm lời chúc mừng nồng nhiệt và ký sổ lưu bút chúc mừng lễ tốt nghiệp của Lan Nhi
         </p>
         <div className="w-12 h-[1px] bg-gold-500/30 mx-auto mt-4" />
       </div>
@@ -136,50 +148,50 @@ export default function WishWall() {
             <div className="absolute inset-0 gold-grid opacity-5 pointer-events-none" />
 
             <h4 className="font-serif text-sm font-semibold tracking-wider text-slate-800 dark:text-gold-100 mb-4 uppercase">
-              Sign the Guestbook
+              Ký Sổ Lưu Bút
             </h4>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div>
                 <label className="block text-[9px] font-sans tracking-widest uppercase text-slate-400 font-semibold mb-1.5">
-                  Your Signature Name
+                  Tên Của Bạn
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your name"
+                  placeholder="Nhập tên của bạn"
                   className="w-full px-3.5 py-2.5 rounded-lg border border-gold-500/15 bg-slate-500/5 focus:bg-slate-500/10 focus:border-gold-500/40 outline-hidden font-serif text-xs text-slate-800 dark:text-gold-100 placeholder-slate-400/50"
                 />
               </div>
 
               <div>
                 <label className="block text-[9px] font-sans tracking-widest uppercase text-slate-400 font-semibold mb-1.5">
-                  Relationship
+                  Mối Quan Hệ
                 </label>
                 <select
                   value={relation}
                   onChange={(e) => setRelation(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-gold-500/15 bg-slate-500/5 text-slate-700 dark:text-gold-500/80 font-serif text-xs outline-hidden focus:border-gold-500/40"
                 >
-                  <option value="Friend">Classmate / Peer</option>
-                  <option value="Family">Beloved Family</option>
-                  <option value="Mentor">Professor / Advisor</option>
-                  <option value="Neighbor">Close Friend</option>
+                  <option value="Friend">Bạn học / Đồng nghiệp</option>
+                  <option value="Family">Gia đình thân yêu</option>
+                  <option value="Mentor">Thầy cô / Người hướng dẫn</option>
+                  <option value="Neighbor">Bạn bè thân thiết</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-[9px] font-sans tracking-widest uppercase text-slate-400 font-semibold mb-1.5">
-                  Your Blessing Message
+                  Lời Chúc Mừng Gửi Lan Nhi
                 </label>
                 <textarea
                   required
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Type congratulations..."
+                  placeholder="Nhập lời chúc tốt đẹp của bạn..."
                   className="w-full px-3.5 py-2.5 rounded-lg border border-gold-500/15 bg-slate-500/5 focus:bg-slate-500/10 focus:border-gold-500/40 outline-hidden font-serif text-xs text-slate-800 dark:text-gold-100 placeholder-slate-400/50"
                 />
               </div>
@@ -207,7 +219,7 @@ export default function WishWall() {
                   whileTap={{ scale: 0.97 }}
                   className="w-full py-3 rounded-xl border border-gold-500 bg-[#FFFDF8] dark:bg-neutral-900 text-gold-600 hover:bg-gold-500 hover:text-neutral-950 font-serif font-bold text-xs tracking-widest uppercase cursor-pointer transition-all duration-300 flex items-center justify-center gap-1.5 shadow-sm"
                 >
-                  Publish Sign <Send className="w-3.5 h-3.5" />
+                  Gửi Lời Chúc <Send className="w-3.5 h-3.5" />
                 </motion.button>
               </div>
             </form>
@@ -233,7 +245,7 @@ export default function WishWall() {
                         {w.name}
                       </span>
                       <span className="text-[8px] font-sans tracking-wider uppercase px-2 py-0.5 rounded-full border border-gold-500/20 bg-gold-500/5 text-gold-600 shrink-0 font-medium scale-90">
-                        {w.relation}
+                        {getRelationLabel(w.relation)}
                       </span>
                     </div>
                     <span className="text-[9px] text-slate-400 font-sans">{w.date}</span>

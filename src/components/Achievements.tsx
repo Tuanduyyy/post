@@ -8,30 +8,30 @@ export default function Achievements() {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const stats = [
-    { label: "Grade GPA", value: "3.92", suffix: " / 4.0", desc: "Summa Cum Laude equivalence" },
-    { label: "Projects Accomplished", value: "8", suffix: "+", desc: "Corporate strategies & models" },
-    { label: "Academic Awards", value: "5", suffix: "", desc: "National excellence accolades" },
+    { label: "Điểm Tích Lũy GPA", value: "3.92", suffix: " / 4.0", desc: "Hạng Tốt Nghiệp Xuất Sắc" },
+    { label: "Dự Án Hoàn Thành", value: "8", suffix: "+", desc: "Đề án chiến lược & nghiên cứu khoa học" },
+    { label: "Giải Thưởng Học Thuật", value: "5", suffix: "", desc: "Học bổng vinh danh học thuật xuất sắc" },
   ];
 
   const badges: Achievement[] = [
     {
       id: "b1",
-      title: "Outstanding Graduate Medal",
-      description: "Highest academic honor awarded to students graduating with top-tier GPAs and outstanding research records.",
-      date: "July 2026",
+      title: "Huy Chương Thủ Khoa Tốt Nghiệp",
+      description: "Danh hiệu học thuật cao quý nhất dành cho sinh viên tốt nghiệp thủ khoa với điểm tích lũy tuyệt đối và thành tích nghiên cứu khoa học vượt bậc.",
+      date: "Tháng 07, 2026",
       category: "award",
     },
     {
       id: "b2",
-      title: "Business Strategy Cup Champion",
-      description: "First prize winner in the HCMC University annual enterprise consulting and strategy case competition.",
-      date: "October 2024",
+      title: "Vô Địch Cúp Chiến Lược Doanh Nghiệp",
+      description: "Giải Nhất cuộc thi giải quyết tình huống kinh doanh và tư vấn chiến lược cho các doanh nghiệp lớn do trường tổ chức.",
+      date: "Tháng 10, 2024",
       category: "degree",
     },
     {
       id: "b3",
-      title: "President's Academic Honors",
-      description: "Continuous entry in the Dean's list of honor roll students for seven consecutive semesters.",
+      title: "Học Bổng Khuyến Khích Học Tập",
+      description: "Đạt học bổng khuyến khích học tập xuất sắc của Hiệu trưởng trong suốt 7 học kỳ liên tiếp nhờ thành tích học tập xuất chúng.",
       date: "2021 - 2025",
       category: "leadership",
     },
@@ -55,10 +55,10 @@ export default function Achievements() {
     <div id="achievements-section" className="w-full max-w-3xl mx-auto py-16 px-4">
       <div className="text-center mb-12">
         <h3 className="font-serif text-3xl text-slate-800 dark:text-gold-100 tracking-wide font-medium">
-          Honors & Achievements
+          Bảng Vàng Danh Hiệu & Thành Tích
         </h3>
         <p className="font-serif text-xs italic text-slate-500 dark:text-gold-500/70 mt-2">
-          Recognitions of academic merit, excellence, and leadership
+          Ghi nhận những nỗ lực vượt bậc, tinh thần cống hiến và xuất sắc trong hành trình học tập
         </p>
         <div className="w-12 h-[1px] bg-gold-500/30 mx-auto mt-4" />
       </div>

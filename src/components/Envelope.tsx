@@ -83,7 +83,10 @@ export default function Envelope({ onOpenComplete, isDark }: EnvelopeProps) {
     <div
       id="envelope-wrapper"
       onClick={triggerOpenSequence}
-      className="relative flex items-center justify-center w-full min-h-[85vh] select-none px-4 z-10 cursor-pointer"
+      onTouchStart={() => {
+        triggerOpenSequence();
+      }}
+      className="relative flex items-center justify-center w-full min-h-[85vh] select-none px-4 z-10 cursor-pointer pointer-events-auto"
     >
       <motion.div
         ref={envelopeRef}
@@ -94,13 +97,17 @@ export default function Envelope({ onOpenComplete, isDark }: EnvelopeProps) {
           e.stopPropagation(); // Prevent duplicate bubble but execute sequence
           triggerOpenSequence();
         }}
+        onTouchStart={(e) => {
+          e.stopPropagation(); // Prevent duplicate bubble but execute sequence
+          triggerOpenSequence();
+        }}
         style={{
           rotateX,
           rotateY,
           transformStyle: "preserve-3d",
           perspective: 1000,
         }}
-        className="relative w-full max-w-[480px] h-[320px] rounded-lg cursor-pointer animate-float"
+        className="relative w-full max-w-[480px] h-[320px] rounded-lg cursor-pointer animate-float pointer-events-auto"
       >
         {/* Dynamic 3D shadow that shifts contrary to cursor movement */}
         <motion.div
@@ -155,15 +162,15 @@ export default function Envelope({ onOpenComplete, isDark }: EnvelopeProps) {
 
           {/* Embossed gold brand text on front */}
           <div className="absolute flex flex-col items-center justify-center text-center pointer-events-none p-6 z-10">
-            <h3 className="font-serif text-2xl font-bold tracking-[0.2em] text-gold-600 uppercase">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold tracking-[0.15em] text-gold-600 uppercase">
               LAN NHI
             </h3>
             <div className="w-12 h-[1px] bg-gold-500/40 my-3" />
             <p className="font-serif text-[10px] italic text-gold-500 tracking-widest uppercase">
-              GRADUATION CEREMONY INVITATION
+              THƯ MỜI LỄ TỐT NGHIỆP
             </p>
             <p className="font-sans text-[8px] text-slate-400 mt-2 tracking-widest">
-              JULY 19, 2026 • HCMC
+              21 THÁNG 07, 2026 • ĐH KHXH&NV
             </p>
           </div>
 
@@ -212,8 +219,8 @@ export default function Envelope({ onOpenComplete, isDark }: EnvelopeProps) {
               <span className="font-serif text-gold-600 text-[10px] font-bold">LN</span>
             </div>
             <div className="w-20 h-[1px] bg-gold-500/30 mb-4" />
-            <h4 className="font-serif text-lg text-gold-700 tracking-wider">Unfolding Invitation</h4>
-            <p className="font-serif text-[10px] italic text-slate-400 mt-2">Please wait...</p>
+            <h4 className="font-serif text-lg text-gold-700 tracking-wider">Đang Mở Thư Mời</h4>
+            <p className="font-serif text-[10px] italic text-slate-400 mt-2">Vui lòng đợi giây lát...</p>
           </motion.div>
 
           {/* Blue Silk Ribbon */}
@@ -239,7 +246,15 @@ export default function Envelope({ onOpenComplete, isDark }: EnvelopeProps) {
               opacity: isWaxCracked ? 0 : 1,
             }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-linear-to-r from-gold-600 via-gold-500 to-gold-700 border-2 border-gold-100/40 shadow-xl z-30 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-linear-to-r from-gold-600 via-gold-500 to-gold-700 border-2 border-gold-100/40 shadow-xl z-30 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer pointer-events-auto"
+            onClick={(e) => {
+              e.stopPropagation();
+              triggerOpenSequence();
+            }}
+            onTouchStart={(e) => {
+              e.stopPropagation();
+              triggerOpenSequence();
+            }}
           >
             {/* Sparkle orbits */}
             <div className="absolute inset-0 rounded-full border border-gold-500/15 animate-ping sparkle" />
@@ -270,7 +285,7 @@ export default function Envelope({ onOpenComplete, isDark }: EnvelopeProps) {
                 Ấn vào Dấu Sáp để Mở Thiệp
               </p>
               <p className="text-[10px] tracking-wider text-slate-400 dark:text-white/40 mt-1 uppercase">
-                Tap Wax Seal to Open Invitation
+                Chạm vào dấu sáp để mở thiệp
               </p>
               <div className="w-8 h-[1px] bg-gold-500/30 mt-2 animate-pulse" />
             </motion.div>

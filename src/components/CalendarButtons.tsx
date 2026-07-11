@@ -4,11 +4,11 @@ import { audio } from "../utils/audio";
 
 export default function CalendarButtons() {
   const eventDetails = {
-    title: "Lan Nhi's Graduation Ceremony",
-    description: "Join us in celebrating this unforgettable graduation milestone of Lan Nhi.",
-    location: "Ho Chi Minh City University, Ho Chi Minh City, Vietnam",
-    start: "20260719T080000",
-    end: "20260719T120000",
+    title: "Lễ Tốt Nghiệp Nguyễn Thị Lan Nhi",
+    description: "Trân trọng kính mời bạn đến chung vui buổi lễ tốt nghiệp đáng nhớ của Nguyễn Thị Lan Nhi.",
+    location: "Trường ĐH KHXH&NV, 10-12 Đinh Tiên Hoàng, P.Sài Gòn",
+    start: "20260721T110000",
+    end: "20260721T140000",
   };
 
   const handleHover = () => {
@@ -21,8 +21,8 @@ export default function CalendarButtons() {
 
   // Google Calendar URL
   const getGoogleCalendarUrl = () => {
-    const startUTC = "20260719T010000Z"; // 8:00 AM HCMC is 1:00 AM UTC
-    const endUTC = "20260719T050000Z";
+    const startUTC = "20260721T040000Z"; // 11:00 AM HCMC is 4:00 AM UTC
+    const endUTC = "20260721T070000Z";
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
       eventDetails.title
     )}&dates=${startUTC}/${endUTC}&details=${encodeURIComponent(
@@ -34,7 +34,7 @@ export default function CalendarButtons() {
   const getOutlookCalendarUrl = () => {
     return `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${encodeURIComponent(
       eventDetails.title
-    )}&startdt=2026-07-19T08:00:00&enddt=2026-07-19T12:00:00&body=${encodeURIComponent(
+    )}&startdt=2026-07-21T11:00:00&enddt=2026-07-21T14:00:00&body=${encodeURIComponent(
       eventDetails.description
     )}&location=${encodeURIComponent(eventDetails.location)}`;
   };
@@ -60,7 +60,7 @@ export default function CalendarButtons() {
     const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = "lan-nhi-graduation.ics";
+    link.download = "lan-nhi-tot-nghiep.ics";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -93,7 +93,7 @@ export default function CalendarButtons() {
       <div className="flex items-center gap-1.5 mb-3 text-slate-500 dark:text-gold-500/80">
         <Calendar className="w-4 h-4 text-gold-600" />
         <span className="font-serif text-[11px] tracking-widest uppercase font-semibold">
-          Secure the Date
+          Lên Lịch Hẹn Để Đừng Quên Nhé
         </span>
       </div>
 

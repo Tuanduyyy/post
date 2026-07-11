@@ -79,10 +79,10 @@ export default function RSVP() {
                   <CalendarHeart className="w-5 h-5 text-gold-600 animate-pulse" />
                 </div>
                 <h3 className="font-serif text-2xl text-slate-800 dark:text-gold-100 tracking-wide font-medium">
-                  R.S.V.P Confirmation
+                  Xác Nhận Tham Dự (RSVP)
                 </h3>
                 <p className="font-serif text-xs italic text-slate-500 dark:text-gold-500/70 mt-1">
-                  Please let us know if you can join our special day
+                  Vui lòng phản hồi để mình chuẩn bị đón tiếp chu đáo nhất nhé
                 </p>
               </div>
 
@@ -98,7 +98,7 @@ export default function RSVP() {
                       : "border-slate-300/40 dark:border-gold-500/10 hover:border-gold-500/30 text-slate-500 dark:text-gold-500/60"
                   }`}
                 >
-                  Joyfully Attend
+                  Sẽ Tham Dự
                 </button>
                 <button
                   type="button"
@@ -110,14 +110,14 @@ export default function RSVP() {
                       : "border-slate-300/40 dark:border-gold-500/10 hover:border-gold-500/30 text-slate-500 dark:text-gold-500/60"
                   }`}
                 >
-                  Regretfully Decline
+                  Rất Tiếc Không Đến Được
                 </button>
               </div>
 
               {/* Full Name input */}
               <div className="relative">
                 <label className="block text-[10px] font-sans tracking-widest uppercase text-slate-400 font-semibold mb-2">
-                  Your Full Name
+                  Họ Và Tên Của Bạn
                 </label>
                 <input
                   type="text"
@@ -125,7 +125,7 @@ export default function RSVP() {
                   required
                   value={formData.name}
                   onChange={handleInputChange}
-                  placeholder="Enter your name"
+                  placeholder="Nhập họ và tên của bạn"
                   className="w-full px-4 py-3 rounded-xl border border-gold-500/15 bg-slate-500/5 focus:bg-slate-500/10 focus:border-gold-500/50 outline-hidden font-serif text-slate-800 dark:text-gold-100 placeholder-slate-400/70 transition-colors"
                 />
               </div>
@@ -133,7 +133,7 @@ export default function RSVP() {
               {/* Phone number */}
               <div className="relative">
                 <label className="block text-[10px] font-sans tracking-widest uppercase text-slate-400 font-semibold mb-2">
-                  Phone Number
+                  Số Điện Thoại
                 </label>
                 <input
                   type="tel"
@@ -141,7 +141,7 @@ export default function RSVP() {
                   required
                   value={formData.phone}
                   onChange={handleInputChange}
-                  placeholder="Enter your phone number"
+                  placeholder="Nhập số điện thoại của bạn"
                   className="w-full px-4 py-3 rounded-xl border border-gold-500/15 bg-slate-500/5 focus:bg-slate-500/10 focus:border-gold-500/50 outline-hidden font-sans text-slate-800 dark:text-gold-100 placeholder-slate-400/70 transition-colors"
                 />
               </div>
@@ -156,14 +156,14 @@ export default function RSVP() {
                     className="overflow-hidden"
                   >
                     <label className="block text-[10px] font-sans tracking-widest uppercase text-slate-400 font-semibold mb-2">
-                      Number of Companions
+                      Số Lượng Người Đi Cùng
                     </label>
                     <div className="flex items-center gap-4 bg-slate-500/5 border border-gold-500/15 rounded-xl p-2.5">
                       <div className="p-2 bg-gold-500/10 rounded-lg text-gold-600 shrink-0">
                         <Users className="w-4 h-4" />
                       </div>
                       <span className="font-serif text-sm text-slate-700 dark:text-gold-100">
-                        Total Attendees:
+                        Tổng số người:
                       </span>
                       <div className="ml-auto flex items-center gap-3">
                         <button
@@ -194,7 +194,7 @@ export default function RSVP() {
               {/* Message */}
               <div className="relative">
                 <label className="block text-[10px] font-sans tracking-widest uppercase text-slate-400 font-semibold mb-2">
-                  Congratulatory Message / Note
+                  Lời Chúc / Nhắn Gửi Đến Lan Nhi
                 </label>
                 <div className="relative">
                   <textarea
@@ -202,7 +202,7 @@ export default function RSVP() {
                     rows={3}
                     value={formData.message}
                     onChange={handleInputChange}
-                    placeholder="Write a message to Lan Nhi..."
+                    placeholder="Gửi lời chúc mừng hoặc nhắn gửi đến Lan Nhi..."
                     className="w-full px-4 py-3 pl-10 rounded-xl border border-gold-500/15 bg-slate-500/5 focus:bg-slate-500/10 focus:border-gold-500/50 outline-hidden font-serif text-slate-800 dark:text-gold-100 placeholder-slate-400/70 transition-colors"
                   />
                   <MessageSquareCode className="w-4 h-4 text-gold-600/60 absolute left-3 top-3.5" />
@@ -217,7 +217,7 @@ export default function RSVP() {
                 whileTap={{ scale: 0.97 }}
                 className="w-full py-4 rounded-xl border border-gold-500 bg-linear-to-r from-gold-500 via-gold-600 to-gold-700 text-neutral-950 hover:text-neutral-950 font-serif font-semibold text-sm tracking-widest uppercase cursor-pointer hover:shadow-lg hover:shadow-gold-500/20 transition-all duration-300 mt-2"
               >
-                Send Confirmation
+                Gửi Xác Nhận Tham Dự
               </motion.button>
             </motion.form>
           ) : (
@@ -234,10 +234,10 @@ export default function RSVP() {
               </div>
 
               <h3 className="font-serif text-2xl text-slate-800 dark:text-gold-100 font-bold mb-3">
-                Confirmation Registered!
+                Gửi Xác Nhận Thành Công!
               </h3>
               <p className="font-serif text-sm text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed mb-6">
-                Thank you for your RSVP, <strong>{formData.name}</strong>. Your attendance status has been securely logged. We look forward to creating wonderful memories together!
+                Cảm ơn bạn rất nhiều, <strong>{formData.name}</strong>. Phản hồi của bạn đã được ghi nhận. Rất mong được gặp bạn tại lễ tốt nghiệp sắp tới!
               </p>
 
               <div className="w-16 h-[1px] bg-gold-500/30 mb-6" />
@@ -248,7 +248,7 @@ export default function RSVP() {
                 whileHover={{ scale: 1.05 }}
                 className="text-xs font-serif italic text-gold-600 hover:text-gold-500 transition-colors uppercase tracking-widest cursor-pointer border border-gold-500/15 px-4 py-2 rounded-full"
               >
-                Update Response
+                Thay Đổi Phản Hồi
               </motion.button>
             </motion.div>
           )}

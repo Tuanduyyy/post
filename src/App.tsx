@@ -1,36 +1,22 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Sparkles, Calendar, Volume2, Moon, Sun, ArrowUp, Compass } from "lucide-react";
+import { Sparkles, Calendar, Volume2, ArrowUp, Compass } from "lucide-react";
 import { audio } from "./utils/audio";
 
 // Modular Components
 import ParticleSystem from "./components/ParticleSystem";
-import DayNightToggle from "./components/DayNightToggle";
-import AudioController from "./components/AudioController";
 import CinematicLoader from "./components/CinematicLoader";
 import Envelope from "./components/Envelope";
 import Letter from "./components/Letter";
-import RSVP from "./components/RSVP";
-import Timeline from "./components/Timeline";
-import Achievements from "./components/Achievements";
-import MemoryBook from "./components/MemoryBook";
 import LocationCard from "./components/LocationCard";
-import WishWall from "./components/WishWall";
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isOpened, setIsOpened] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const isDark = false; // Forced light mode as per user request
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showEnding, setShowEnding] = useState(false);
-
-  // 1. Detect local time for Day vs Night automatic selection
-  useEffect(() => {
-    const currentHour = new Date().getHours();
-    const shouldBeDark = currentHour >= 18 || currentHour < 6; // Dark between 6 PM and 6 AM
-    setIsDark(shouldBeDark);
-  }, []);
 
   // 2. Setup Cursor position tracking for interactive trails & glow
   useEffect(() => {
@@ -73,10 +59,6 @@ export default function App() {
     setIsOpened(true);
   };
 
-  const toggleDayNight = () => {
-    setIsDark((prev) => !prev);
-  };
-
   const handleScrollToTop = () => {
     audio.playClick();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -105,12 +87,6 @@ export default function App() {
           <div className="absolute bottom-[10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#E6C88A] dark:bg-[#E6C88A]/5 blur-[120px] opacity-30 dark:opacity-20" />
           <div className="absolute w-full h-full dot-grid opacity-60" />
         </div>
-
-        {/* Ambient floating music console */}
-        {!isLoading && <AudioController isOpened={isOpened} />}
-
-        {/* Day / Night mode toggle dial */}
-        {!isLoading && <DayNightToggle isDark={isDark} onToggle={toggleDayNight} />}
 
         <AnimatePresence mode="wait">
           {isLoading ? (
@@ -156,7 +132,7 @@ export default function App() {
                   {/* Top Welcome Title Banner */}
                   <div className="text-center mt-6 mb-4 select-none">
                     <p className="font-serif text-[10px] tracking-widest uppercase text-gold-600/80 font-bold">
-                      Honoring Lan Nhi’s Milestone
+                      Kỷ Niệm Cột Mốc Tốt Nghiệp Của Lan Nhi
                     </p>
                     <div className="w-8 h-[1px] bg-gold-500/20 mx-auto my-3" />
                   </div>
@@ -173,44 +149,17 @@ export default function App() {
                     <div className="w-16 h-[1px] bg-gold-500/20" />
                   </div>
 
-                  {/* 2.2 Academic Timeline */}
-                  <section>
-                    <Timeline />
-                  </section>
-
-                  {/* 2.3 Achievements Counters & Badges */}
-                  <section>
-                    <Achievements />
-                  </section>
-
-                  {/* 2.4 Polaroid Photo Memory album */}
-                  <section>
-                    <MemoryBook />
-                  </section>
-
-                  {/* 2.5 Location Navigation Blueprint */}
+                  {/* 2.2 Location Navigation Blueprint */}
                   <section>
                     <LocationCard />
-                  </section>
-
-                  {/* 2.6 RSVP Glass Confirmation desk */}
-                  <section>
-                    <RSVP />
-                  </section>
-
-                  {/* 2.7 Interactive wishing board */}
-                  <section>
-                    <WishWall />
                   </section>
 
                   {/* Footer Credits */}
                   <footer className="text-center py-12 border-t border-gold-500/10 select-none">
                     <p className="font-serif text-sm tracking-widest text-gold-600 font-medium">
-                      LAN NHI • CLASS OF 2026
+                      LAN NHI • NIÊN KHÓA 2026
                     </p>
-                    <p className="font-sans text-[9px] text-slate-400 dark:text-slate-500 tracking-wider mt-1.5 uppercase">
-                      All Rights Reserved • Crafted with Creative Luxury Design
-                    </p>
+                    
                   </footer>
                 </motion.main>
               )}
@@ -261,11 +210,11 @@ export default function App() {
                 </div>
 
                 <h2 className="font-serif text-3xl sm:text-4xl text-gold-100 font-medium tracking-wide mb-3 leading-snug">
-                  Thank You For Celebrating With Us
+                  Chân Thành Cảm Ơn Bạn
                 </h2>
                 
                 <p className="font-serif text-xs italic text-slate-400 max-w-xs leading-relaxed mb-8">
-                  "Your presence and warm blessings make this graduation journey truly complete and unforgettable."
+                  "Sự hiện diện và những lời chúc ấm áp của bạn đã góp phần làm cho chặng đường tốt nghiệp này thêm trọn vẹn và đáng nhớ."
                 </p>
 
                 <div className="w-16 h-[1px] bg-gold-500/25 mb-8" />
@@ -277,7 +226,7 @@ export default function App() {
                   whileTap={{ scale: 0.98 }}
                   className="px-6 py-2.5 rounded-full border border-gold-500/30 text-gold-500 font-serif text-xs tracking-widest uppercase cursor-pointer hover:bg-gold-500 hover:text-neutral-950 transition-all duration-300 shadow-lg"
                 >
-                  Continue Browsing
+                  Tiếp Tục Trải Nghiệm
                 </motion.button>
               </motion.div>
             </motion.div>

@@ -11,22 +11,22 @@ export default function MemoryBook() {
   const photos: Photo[] = [
     {
       id: "p1",
-      caption: "Stunning Campus Lake - Dream Beginnings",
+      caption: "Hồ Đá Campus Tuyệt Đẹp - Khởi Đầu Ước Mơ",
       url: "svg1", // Custom render below
     },
     {
       id: "p2",
-      caption: "Late Night Library Studies & Coffee",
+      caption: "Những Đêm Học Tập Bên Thư Viện & Tách Cà Phê Ấm",
       url: "svg2",
     },
     {
       id: "p3",
-      caption: "Honors Dissertation Strategy Deck",
+      caption: "Bảo Vệ Đề Án Tốt Nghiệp Xuất Sắc",
       url: "svg3",
     },
     {
       id: "p4",
-      caption: "Graduation Gown Fittings & Joy",
+      caption: "Khoảnh Khắc Thử Áo Cử Nhân Rạng Rỡ",
       url: "svg4",
     },
   ];
@@ -110,7 +110,7 @@ export default function MemoryBook() {
             <line x1="160" y1="40" x2="160" y2="60" stroke={strokeColor} strokeWidth="1.5" />
             <line x1="110" y1="110" x2="90" y2="110" stroke={strokeColor} strokeWidth="1.5" />
             <line x1="210" y1="110" x2="230" y2="110" stroke={strokeColor} strokeWidth="1.5" />
-            <text x="160" y="215" fill="#FFFDF8" fontFamily="serif" fontSize="11" textAnchor="middle" letterSpacing="2" opacity="0.8">HCMC UNIVERSITY LAKESIDE</text>
+            <text x="160" y="215" fill="#FFFDF8" fontFamily="serif" fontSize="11" textAnchor="middle" letterSpacing="2" opacity="0.8">HỒ CAMPUS ĐẠI HỌC</text>
           </>
         )}
 
@@ -124,7 +124,7 @@ export default function MemoryBook() {
             <circle cx="160" cy="50" r="2" fill={strokeColor} />
             <circle cx="140" cy="65" r="1.5" fill={strokeColor} />
             <circle cx="180" cy="60" r="3" fill={strokeColor} className="animate-pulse" />
-            <text x="160" y="195" fill="#FFFDF8" fontFamily="serif" fontSize="11" textAnchor="middle" letterSpacing="2" opacity="0.8">LIBRARY TOWER</text>
+            <text x="160" y="195" fill="#FFFDF8" fontFamily="serif" fontSize="11" textAnchor="middle" letterSpacing="2" opacity="0.8">THƯ VIỆN TRƯỜNG</text>
           </>
         )}
 
@@ -135,7 +135,7 @@ export default function MemoryBook() {
             <path d="M160,120 L160,180" stroke={strokeColor} strokeWidth="1.5" />
             <path d="M220,90 L220,130" stroke={strokeColor} strokeWidth="1.5" strokeLinecap="round" />
             <circle cx="220" cy="130" r="3" fill={strokeColor} />
-            <text x="160" y="210" fill="#FFFDF8" fontFamily="serif" fontSize="11" textAnchor="middle" letterSpacing="2" opacity="0.8">THESIS COMPOSITION</text>
+            <text x="160" y="210" fill="#FFFDF8" fontFamily="serif" fontSize="11" textAnchor="middle" letterSpacing="2" opacity="0.8">BẢO VỆ LUẬN VĂN</text>
           </>
         )}
 
@@ -147,7 +147,7 @@ export default function MemoryBook() {
             <path d="M145,130 L135,180 L160,165 L185,180 L175,130" fill="none" stroke={strokeColor} strokeWidth="1.5" />
             {/* Star in center */}
             <polygon points="160,88 163,95 171,95 165,100 167,107 160,103 153,107 155,100 149,95 157,95" fill={strokeColor} />
-            <text x="160" y="215" fill="#FFFDF8" fontFamily="serif" fontSize="11" textAnchor="middle" letterSpacing="2" opacity="0.8">ACADEMIC LAURELS</text>
+            <text x="160" y="215" fill="#FFFDF8" fontFamily="serif" fontSize="11" textAnchor="middle" letterSpacing="2" opacity="0.8">HỌC VỊ VINH DANH</text>
           </>
         )}
       </svg>
@@ -164,10 +164,10 @@ export default function MemoryBook() {
           <LibraryBig className="w-5 h-5 text-gold-600" />
         </div>
         <h3 className="font-serif text-3xl text-slate-800 dark:text-gold-100 tracking-wide font-medium">
-          Memory Album
+          Kỷ Niệm Lưu Bút
         </h3>
         <p className="font-serif text-xs italic text-slate-500 dark:text-gold-500/70 mt-2">
-          Click any polaroid to view Lan Nhi's milestone records in full detail
+          Nhấp vào tấm ảnh Polaroid bất kỳ để xem trọn vẹn những lát cắt kỷ niệm của Lan Nhi
         </p>
         <div className="w-12 h-[1px] bg-gold-500/30 mx-auto mt-4" />
       </div>
@@ -237,7 +237,7 @@ export default function MemoryBook() {
                   {photos[activePhotoIdx].caption}
                 </p>
                 <span className="font-sans text-[10px] uppercase text-slate-400 tracking-widest mt-1 block">
-                  Milestone {activePhotoIdx + 1} of {photos.length}
+                  Kỷ niệm {activePhotoIdx + 1} trên {photos.length}
                 </span>
               </div>
             </motion.div>
@@ -252,8 +252,8 @@ export default function MemoryBook() {
             </button>
 
             {/* Bottom mini helpers */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 font-serif tracking-widest">
-              USE ← OR → TO NAVIGATE • ESC TO CLOSE
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-500 font-serif tracking-widest uppercase">
+              DÙNG PHÍM ← HOẶC → ĐỂ CHUYỂN • ESC ĐỂ ĐÓNG
             </div>
           </motion.div>
         )}

@@ -8,29 +8,29 @@ export default function Timeline() {
     {
       id: "1",
       year: "2018 - 2021",
-      title: "Foundation & Honors",
-      description: "Excelled in high school with top honors in mathematics and physics, laying a solid foundation for academic pursuits.",
+      title: "Học tập & Tốt nghiệp THPT",
+      description: "Đạt thành tích học tập xuất sắc thời học sinh, tạo nền tảng vững chắc cho hành trình học vấn tương lai.",
       icon: "book",
     },
     {
       id: "2",
       year: "2021 - 2023",
-      title: "University Admission & Excellence",
-      description: "Enrolled at Ho Chi Minh City University, specializing in Business Administration with continuous high GPA recognition.",
+      title: "Bước vào Đại học & Phát triển",
+      description: "Trở thành sinh viên Trường ĐH KHXH&NV, tích lũy kiến thức chuyên môn và liên tục đạt danh hiệu học tập xuất sắc.",
       icon: "trophy",
     },
     {
       id: "3",
       year: "2023 - 2025",
-      title: "Leadership & Enterprise Projects",
-      description: "Led multiple key research projects, won business strategy competitions, and served as class academic advisor.",
+      title: "Nghiên cứu & Hoạt động ngoại khóa",
+      description: "Tham gia các dự án nghiên cứu khoa học, đạt các giải thưởng học thuật và tích cực tham gia các phong trào sinh viên.",
       icon: "compass",
     },
     {
       id: "4",
       year: "2026",
-      title: "Graduation with Top Honors",
-      description: "Concluding the undergraduate journey with an Outstanding degree, ready to step into a professional, impactful future.",
+      title: "Tốt nghiệp Xuất sắc",
+      description: "Hoàn thành chặng đường cử nhân với tấm bằng loại Giỏi/Xuất sắc, sẵn sàng bước vào tương lai tươi sáng và đầy hoài bão.",
       icon: "award",
     },
   ];
@@ -58,10 +58,10 @@ export default function Timeline() {
     <div id="journey-timeline" className="w-full max-w-2xl mx-auto py-16 px-4">
       <div className="text-center mb-12">
         <h3 className="font-serif text-3xl text-slate-800 dark:text-gold-100 tracking-wide font-medium">
-          The Academic Journey
+          Hành Trình Học Tập
         </h3>
         <p className="font-serif text-xs italic text-slate-500 dark:text-gold-500/70 mt-2">
-          A retrospective of Lan Nhi's years of dedication and growth
+          Nhìn lại những cột mốc nỗ lực và trưởng thành của Nguyễn Thị Lan Nhi
         </p>
         <div className="w-12 h-[1px] bg-gold-500/30 mx-auto mt-4" />
       </div>

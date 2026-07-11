@@ -1,6 +1,6 @@
 {
   "name": "Graduation Invitation",
-  "description": "A cinematic, luxury digital invitation for Lan Nhi's graduation ceremony, featuring interactive envelope opening, elegant soundscapes, animations, dynamic day/night backgrounds, maps, RSVP controls, memory book, and celebration fireworks.",
+  "description": "Thư mời điện tử tinh tế và trang trọng cho lễ tốt nghiệp của Nguyễn Thị Lan Nhi tại Trường ĐH KHXH&NV vào ngày 21/07/2026, tích hợp hiệu ứng mở thiệp, bản đồ vị trí, sổ lưu bút và đăng ký tham dự trực tuyến.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
