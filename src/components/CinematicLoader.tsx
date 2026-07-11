@@ -218,12 +218,9 @@ export default function CinematicLoader({ onComplete }: CinematicLoaderProps) {
                 <Sparkles className="w-6 h-6 text-gold-500 animate-pulse" />
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-serif text-gold-100 mb-3 tracking-wide">
+              <h2 className="text-2xl sm:text-3xl font-serif text-gold-100 mb-8 tracking-wide">
                 Lễ Tốt Nghiệp Đang Chờ Đón
               </h2>
-              <p className="text-xs text-neutral-400 mb-8 max-w-xs leading-relaxed">
-                Để có trải nghiệm trọn vẹn nhất với âm nhạc piano du dương, vui lòng bật âm lượng thiết bị của bạn.
-              </p>
 
               <motion.button
                 id="loader-enter-btn"
