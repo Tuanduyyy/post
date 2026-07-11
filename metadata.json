@@ -1,0 +1,6 @@
+{
+  "name": "Graduation Invitation",
+  "description": "A cinematic, luxury digital invitation for Lan Nhi's graduation ceremony, featuring interactive envelope opening, elegant soundscapes, animations, dynamic day/night backgrounds, maps, RSVP controls, memory book, and celebration fireworks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
